@@ -12,11 +12,11 @@ CRON_SECRET = os.environ.get("CRON_SECRET", "my_secret_key")
 # 取得 Group ID 後，填入下方字典即可
 REMINDER_TASKS = {
     "evening_rollcall": {
-        "group_id": "你的群組ID_A",
+        "group_id": "C96361c5aa615fff1100c1ae3941332ac",
         "message": "📢 提醒各位：晚點名時間快到了，請準備好！"
     },
     "weekly_report": {
-        "group_id": "你的群組ID_B",
+        "group_id": "C96361c5aa615fff1100c1ae3941332ac",
         "message": "📝 每週提醒：記得在今天下班前完成相關資料回報。"
     }
 }
