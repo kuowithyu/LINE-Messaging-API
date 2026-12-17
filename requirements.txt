@@ -1,0 +1,1 @@
+Verification: 確認輸入框顯示 requirements.txt，且編輯區內剛好有三行套件名稱、沒有多餘空白。
