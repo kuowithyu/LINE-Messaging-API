@@ -55,15 +55,28 @@ def home():
 @app.route("/webhook", methods=["POST"])
 def webhook():
     body = request.get_json()
-    for event in body.get("events", []):
-        if event.get("type") == "message" and event["message"].get("type") == "text":
+for event in body.get("events", []):
+        event_type = event.get("type")
+        reply_token = event.get("replyToken")
+
+        # 👇 新增這段：當有新成員加入群組時，自動發送提醒
+        if event_type == "memberJoined" and reply_token:
+            welcome_text = (
+                "👋 歡迎加入群組！請留意以下事項：\n"
+                "1. 請先將記事本中的規定閱讀完畢。\n"
+                "2. 每天晚間請準時留意點名通知。\n"
+                "3. 有問題隨時在群組內發問！"
+            )
+            reply_message(reply_token, welcome_text)
+
+        # 原本處理 !id 的程式碼（把這裡的 if 改成 elif）
+        elif event_type == "message" and event["message"].get("type") == "text":
             text = event["message"]["text"].strip()
             source = event.get("source", {})
             
             # 在群組內輸入 !id 即可取得該群組的 Group ID
             if text == "!id":
                 group_id = source.get("groupId")
-                reply_token = event.get("replyToken")
                 if group_id:
                     reply_message(reply_token, f"這個群組的 ID 是：\n{group_id}")
                 else:
