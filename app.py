@@ -55,7 +55,7 @@ def home():
 @app.route("/webhook", methods=["POST"])
 def webhook():
     body = request.get_json()
-for event in body.get("events", []):
+    for event in body.get("events", []):
         event_type = event.get("type")
         reply_token = event.get("replyToken")
 
